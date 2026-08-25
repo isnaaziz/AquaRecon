@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-body text-base leading-relaxed;
+    font-variant-numeric: normal;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply font-mono text-base text-text bg-bg border-2 border-border rounded-lg px-3.5 py-2.5 transition-colors;
+  }
+
+  input:hover,
+  textarea:hover,
+  select:hover {
+    @apply border-primary/40;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply outline-none border-primary;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-text-2/50;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

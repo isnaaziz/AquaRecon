@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(rm -rf .next)",
+      "Bash(xargs sed -i '' 's/w-full text-left font-mono border border-primary rounded px-2.5 py-1.5\"/w-full text-left\"/g')",
+      "Bash(pkill -f \"next dev\")"
+    ]
+  }
+}
