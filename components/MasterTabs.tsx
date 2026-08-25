@@ -10,12 +10,15 @@ const TABS = [
   { href: "/master/cold-storages", label: "Cold storage" },
 ];
 
-export function MasterTabs() {
+const ADMIN_TAB = { href: "/master/users", label: "User" };
+
+export function MasterTabs({ showUsers = false }: { showUsers?: boolean }) {
   const pathname = usePathname();
+  const tabs = showUsers ? [...TABS, ADMIN_TAB] : TABS;
 
   return (
     <div className="flex gap-2 mb-8 flex-wrap">
-      {TABS.map((tab) => {
+      {tabs.map((tab) => {
         const active = pathname.startsWith(tab.href);
         return (
           <Link

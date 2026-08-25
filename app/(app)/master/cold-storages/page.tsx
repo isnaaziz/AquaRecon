@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { requireEditor } from "@/lib/auth";
+import { isAdmin } from "@/lib/roles";
 import { createColdStorage } from "@/app/actions/master";
 import { MasterTabs } from "@/components/MasterTabs";
 import { PlusIcon } from "@/components/icons";
@@ -13,7 +14,7 @@ export default async function ColdStoragesPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
-  await requireEditor();
+  const profile = await requireEditor();
   const supabase = await createClient();
   const { data: coldStorages } = await supabase.from("cold_storages").select("*").order("code");
 
@@ -24,7 +25,7 @@ export default async function ColdStoragesPage({
         <p className="text-[13px] text-text-2 mt-2">Farm, petak jaring, kendaraan, dan cold storage.</p>
       </div>
 
-      <MasterTabs />
+      <MasterTabs showUsers={isAdmin(profile.role)} />
 
       {error ? <p className="text-[13px] text-terracotta mb-4">{error}</p> : null}
 
